@@ -56,4 +56,5 @@ of the EJP SOIL programme.
 
 ## License
 
-[TO ADD – the repository currently has no licence file]
+Released under the [MIT License](LICENSE). The licence covers the app's code only: the MINOTAUR
+data are not part of this repository.
