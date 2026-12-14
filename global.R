@@ -70,7 +70,9 @@ if (!requireNamespace("coin", quietly = TRUE)) {
 
 # setting folder for raw data
 
-MINOTAUR_rawdata_source <- "next_release/data_source/"
+# Raw MINOTAUR CSVs, kept locally in data_source/ at the repo root. Git-ignored: data-provider
+# agreements do not allow sharing them, so the folder is never committed.
+MINOTAUR_rawdata_source <- "data_source/"
 
 # Preparing different metadata
 

@@ -12,13 +12,12 @@
 # R Environment Variables
 .Renviron
 
-# Ignore data source folder
-next_release/data_source/
+# MINOTAUR raw data (not shareable) - local only, never committed.
+# Leading "/" = only the folder at the repo root.
+/data_source/
 
-# Ignore next_release folder
-next_release/
-
-# To do: remove folder next_release, move data source under /main, ignore data_source
+# Old local working area, kept ignored in case it still exists on someone's machine
+/next_release/
 
 # Ignore rsconnect folder
 /rsconnect

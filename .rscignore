@@ -1,0 +1,7 @@
+next_release
+drafts
+.claude
+.RData
+.RDataTmp
+.Rhistory
+CLAUDE.md

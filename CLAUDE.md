@@ -20,10 +20,10 @@ shiny::runApp()
 `global.R` auto-installs any of its required packages (`shiny`, `shinydashboard`, `tidyverse`, `plotly`,
 `rstatix`, `maps`, `shinythemes`) that aren't already present, so the first run may take a while.
 
-**The app will not start without local data.** `global.R` reads CSVs from `next_release/data_source/`
-(a hardcoded relative path, `MINOTAUR_rawdata_source`). That folder is git-ignored entirely — it is not part
-of this repo and must be obtained/placed locally before the app can run. There is no synthetic/sample dataset
-checked in.
+**The app will not start without local data.** `global.R` reads CSVs from `data_source/` at the repo root
+(a hardcoded relative path, `MINOTAUR_rawdata_source`). That folder is git-ignored (`/data_source/` in
+`.gitignore`) — it is not part of this repo and must be obtained/placed locally before the app can run. There
+is no synthetic/sample dataset checked in.
 
 There is no linter, formatter, or automated test suite configured for this project.
 
@@ -34,12 +34,17 @@ https://rg7u3g-francesco0vitali.shinyapps.io/ariadne/. The `rsconnect/` folder i
 tracked deployment metadata; do not commit account tokens (`rsconnect::setAccountInfo` credentials belong in
 a local, untracked `.Rhistory`/session only, never in source files).
 
+`.rscignore` (repo root) keeps non-app files out of the deploy bundle (`drafts/`, `.claude/`, `.RData`,
+`next_release/`, this file); a local, git-ignored `data_source/.rscignore` excludes `data_source/backup/`.
+rsconnect reads only plain names per folder, not paths. Check the bundle with
+`rsconnect::listDeploymentFiles(".")` before deploying.
+
 ## Architecture
 
 The app is three top-level files at the repo root, each sourced once by `app.R`:
 
 - **`global.R`** — data layer. Loads raw CSVs (metadata + per-taxon observation tables) from
-  `next_release/data_source/`, selects/curates a subset of columns from each, joins the four metadata tables
+  `data_source/`, selects/curates a subset of columns from each, joins the four metadata tables
   (`study`, `soil`, `scope`, `agri`) into one `metadata_MINOTAUR_selected` data frame keyed by
   `id_sampling_point`, and builds lookup structures used throughout the UI/server: `sample_list` (sampling
   point IDs per biota group: `bact`/`fung`/`micro`/`meso`/`macro`), `common_vars` (named vector mapping
@@ -65,14 +70,13 @@ outputs). These blocks are structurally parallel but not factored into a shared 
 a bug or changing behavior in one taxon's block, check whether the same fix is needed in the other four
 (this is exactly the pattern the "fix biota level filtering" commit addressed).
 
-### Releases and `next_release/`
+### Releases
 
-- **Past releases** are git tags (`v4.0`, `v4.1`, `v4.1.1`, `4.2`, `4.3`, ...), each created on `main` when
-  `development` is merged for a release. To look at an old version, check out its tag; there is no snapshot
-  folder in the tree.
-- **`next_release/`** (git-ignored, not present in a fresh clone) is the working area where the *next* version
-  and its `data_source/` CSVs live locally before being promoted to the repo root. If you find yourself
-  needing the raw data files, this is where they'd be placed.
+- **Past releases** are git tags (`v4.0`, `v4.1`, `v4.1.1`, `4.2`, `4.3`, `4.4`), each created on `main` when
+  `development` was merged for a release. To look at an old version, check out its tag; there is no snapshot
+  folder in the tree. Since 2026-11-18 small fixes go directly on `main`, without new releases.
+- **`next_release/`** is an old local working area (still git-ignored); the raw data moved out of it to
+  `data_source/` on 2026-12-14.
 
 Current live version is tracked in the header comments of `app.R`/`global.R`/`server.R`/`ui.R` (update all
 four together when bumping the version).
