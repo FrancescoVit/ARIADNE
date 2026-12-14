@@ -38,7 +38,7 @@ the Zenodo page.
 ## Authors
 
 Francesco Vitali¹, Stefano Mocali¹, Sara Del Duca¹, Elena Tondini¹, Irene Criscuoli²,
-Vivianne Koyao-Yayende³, Antonio Bispo³, Mario Adam³, Rajasekaran Murugan⁴
+Vivianne Yayende³, Antonio Bispo³, Mario Adam³, Rajasekaran Murugan⁴
 
 1. Research Centre for Agriculture and Environment, Council for Agricultural Research and
    Economics (CREA-AA), Italy
