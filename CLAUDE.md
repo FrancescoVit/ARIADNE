@@ -29,10 +29,15 @@ There is no linter, formatter, or automated test suite configured for this proje
 
 ## Deployment
 
-Deployed to shinyapps.io via `rsconnect` (see `rsconnect/shinyapps.io/.../ariadne.dcf`) at
-https://rg7u3g-francesco0vitali.shinyapps.io/ariadne/. The `rsconnect/` folder is git-ignored except for
-tracked deployment metadata; do not commit account tokens (`rsconnect::setAccountInfo` credentials belong in
-a local, untracked `.Rhistory`/session only, never in source files).
+Deployed to Posit Connect Cloud via `rsconnect`, from RStudio (the data in `data_source/` are local only, so
+deploying from GitHub is not possible), at https://francescovit-ariadne.share.connect.posit.cloud/. The local
+deployment record is `rsconnect/connect.posit.cloud/francescovit/ariadne.dcf` (content ID
+`01a27e35-511a-6b07-6b9f-7552d6214004`). The `rsconnect/` folder is git-ignored; never commit account
+tokens or credentials.
+
+Until December 2026 the app was on shinyapps.io (https://rg7u3g-francesco0vitali.shinyapps.io/ariadne/). It was
+migrated and finalized on 2026-12-16: the old URL permanently redirects to the new one. Never delete the
+archived app on shinyapps.io, or the redirect stops working.
 
 `.rscignore` (repo root) keeps non-app files out of the deploy bundle (`drafts/`, `.claude/`, `.RData`,
 `next_release/`, this file); a local, git-ignored `data_source/.rscignore` excludes `data_source/backup/`.

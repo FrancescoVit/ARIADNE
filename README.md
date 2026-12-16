@@ -6,7 +6,7 @@
 in the MINOTAUR project (EJP SOIL), and for assisting in the implementation of the EU Soil
 Monitoring Law (SML, Directive (EU) 2025/2360).
 
-👉 **[Open the app](https://rg7u3g-francesco0vitali.shinyapps.io/ariadne/)** · 📖 **[User guide (wiki)](https://github.com/FrancescoVit/ARIADNE/wiki)** · 💬 **[Feedback and bug reports](https://github.com/FrancescoVit/ARIADNE/issues)**
+👉 **[Open the app](https://francescovit-ariadne.share.connect.posit.cloud/)** · 📖 **[User guide (wiki)](https://github.com/FrancescoVit/ARIADNE/wiki)** · 💬 **[Feedback and bug reports](https://github.com/FrancescoVit/ARIADNE/issues)**
 
 ## What you can do with ARIADNE
 
